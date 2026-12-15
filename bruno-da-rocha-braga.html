@@ -132,16 +132,17 @@ dt{color:#6e6357;padding-right:20px}
 .bio p+p{margin-top:12px}
 .profiles{display:flex;gap:clamp(18px,2.1vw,36px);flex-wrap:wrap;margin-top:30px;align-items:center}
 .profiles .more{width:fit-content;gap:8px;font-size:16px}
-.cv{display:grid;grid-template-columns:35% 1fr;gap:6%;border-top:1px solid var(--rule)}
+.cv{--year-size:15px;display:grid;grid-template-columns:35% 1fr;gap:6%;border-top:1px solid var(--rule)}
 .cv h2{font-size:clamp(44px,4.5vw,74px);line-height:1.03;text-wrap:balance}
 .cv ul{margin:0;padding:0;list-style:none}
 .cv li+li{border-top:1px solid var(--rule);margin-top:20px;padding-top:20px}
 .cv .entry{display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:baseline}
-.cv .year{font-size:15px;color:var(--rust);letter-spacing:.04em}
+.cv .year{font-size:var(--year-size);color:var(--rust);letter-spacing:.04em}
 .cv h3{font:normal clamp(24px,2.05vw,34px)/1.16 CG,Georgia,serif;letter-spacing:-.025em;-webkit-text-stroke:.25px}
+.cv.publications h3{font-size:var(--year-size);line-height:1.4;letter-spacing:normal;text-wrap:pretty}
 .cv .org{color:#61594e;font-size:15px;line-height:1.45;margin-top:6px}
 .cv a.entry{grid-template-columns:62px 1fr 22px}
-.cv a.entry svg{align-self:start;margin-top:6px;color:var(--rust)}
+.cv a.entry svg{align-self:start;margin-top:2px;max-width:100%;color:var(--rust)}
 .cv a:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .cv a:hover svg{transform:translate(2px,-2px)}
 @media(max-width:960px){
@@ -171,7 +172,7 @@ dt{color:#6e6357;padding-right:20px}
  .cv h2{font-size:36px}
  .cv .entry{grid-template-columns:39px 1fr}
  .cv a.entry{grid-template-columns:39px 1fr 17px}
- .cv .year{font-size:13px}
+ .cv{--year-size:13px}
  .cv h3{font-size:22px}
 }
 @media(max-width:350px){.profiles .more{font-size:13px}.profiles{gap:7px}.profiles svg{width:12px}}
@@ -198,7 +199,7 @@ dt{color:#6e6357;padding-right:20px}
 <div class="bio">
 <p><span data-en="Professor of Management and Information Systems at the Federal Institute of Brasília since 2012 and auditor at the Central Bank of Brazil since 2006.">Professor de Administração e Sistemas de Informação no Instituto Federal de Brasília desde 2012 e auditor do Banco Central do Brasil desde 2006.</span></p>
 <p><span data-en="His research investigates the ontological nature of organizations and examines how decisions made by members of an organization build on one another over time and make collective action possible. To study these sequences of decisions, he combines formal grammars and large language models.">Sua pesquisa investiga a natureza ontológica das organizações e examina como as decisões dos membros de uma organização se encadeiam ao longo do tempo e tornam possível a ação coletiva. Para estudar essas sequências de decisões, ele combina gramáticas formais e grandes modelos de linguagem.</span></p>
-<p><span data-en="In his studies of Brazilian credit unions, he analyzes how they develop competencies and cooperate with other organizations to address the market failures and structural deficiencies that characterize systemic problems in the socioeconomic system.">Em seus estudos sobre cooperativas de crédito brasileiras, analisa como elas desenvolvem competências e cooperam com outras organizações para enfrentar falhas de mercado e deficiências estruturais que caracterizam problemas do sistema socioeconômico de natureza sistêmica.</span></p>
+<p><span data-en="In his studies of Brazilian credit unions, he analyzes how they develop competencies and cooperate with other organizations to address the market failures and structural deficiencies in the socioeconomic system that characterize systemic problems.">Em seus estudos sobre cooperativas de crédito brasileiras, analisa como elas desenvolvem competências e cooperam com outras organizações para enfrentar falhas de mercado e deficiências estruturais do sistema socioeconômico que caracterizam problemas de natureza sistêmica.</span></p>
 </div>
 <div class="profiles"><a class="more" href="https://orcid.org/0000-0003-3712-1247" target="_blank" rel="noopener noreferrer">ORCID<svg aria-hidden="true"><use href="#up"/></svg></a><a class="more" href="https://lattes.cnpq.br/8466049398342611" target="_blank" rel="noopener noreferrer"><span data-en="Lattes CV">Currículo Lattes</span><svg aria-hidden="true"><use href="#up"/></svg></a><a class="more" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=2473372" target="_blank" rel="noopener noreferrer">SSRN<svg aria-hidden="true"><use href="#up"/></svg></a></div>
 </div>
@@ -209,7 +210,7 @@ dt{color:#6e6357;padding-right:20px}
 <li><div class="entry"><time class="year" datetime="2005">2005</time><div><h3><span data-en="Master of Science in Systems and Computer Engineering">Mestrado em Engenharia de Sistemas e Computação</span></h3><p class="org">COPPE · <span data-en="Federal University of Rio de Janeiro (UFRJ)">Universidade Federal do Rio de Janeiro (UFRJ)</span></p></div></div></li>
 <li><div class="entry"><time class="year" datetime="2003">2003</time><div><h3><span data-en="Bachelor’s degree in Computer Science">Bacharelado em Ciência da Computação</span></h3><p class="org"><span data-en="Institute of Mathematics (IM) - Federal University of Rio de Janeiro (UFRJ)">Instituto de Matemática (IM) - Universidade Federal do Rio de Janeiro (UFRJ)</span></p></div></div></li>
 </ul></section>
-<section class="cv"><h2><span data-en="Selected publications">Publicações selecionadas</span></h2><ul><li><a class="entry" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7592999" target="_blank" rel="noopener noreferrer"><time class="year" datetime="2026">2026</time><div><h3 lang="en">Generative Grammars and Games of Addition: Comparing Their Mathematical Structures and Applicability to Organizational Decision-Making</h3><p class="org">SSRN · Preprint</p></div><svg aria-hidden="true"><use href="#up"/></svg></a></li>
+<section class="cv publications"><h2><span data-en="Selected publications">Publicações selecionadas</span></h2><ul><li><a class="entry" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7592999" target="_blank" rel="noopener noreferrer"><time class="year" datetime="2026">2026</time><div><h3 lang="en">Generative Grammars and Games of Addition: Comparing Their Mathematical Structures and Applicability to Organizational Decision-Making</h3><p class="org">SSRN · Preprint</p></div><svg aria-hidden="true"><use href="#up"/></svg></a></li>
 <li><a class="entry" href="https://doi.org/10.4000/ejpap.3265" target="_blank" rel="noopener noreferrer"><time class="year" datetime="2023">2023</time><div><h3 lang="en">Complex, Dynamic and Contingent Social Processes as Patterns of Decision-Making Events: Philosophical and Mathematical Foundations</h3><p class="org" lang="en">European Journal of Pragmatism and American Philosophy · XV-1</p></div><svg aria-hidden="true"><use href="#up"/></svg></a></li>
 <li><a class="entry" href="https://doi.org/10.24840/2183-0606_008.002_0007" target="_blank" rel="noopener noreferrer"><time class="year" datetime="2020">2020</time><div><h3 lang="en">A Grammar of the Distinctive Competence Development at the Firm for the Solution of Systemic Problems</h3><p class="org">Journal of Innovation Management</p></div><svg aria-hidden="true"><use href="#up"/></svg></a></li>
 <li><a class="entry" href="https://abde.org.br/wp-content/uploads/2025/07/MIOLO-PREMIO-ABDE-2018.indd_.pdf#page=268" target="_blank" rel="noopener noreferrer"><time class="year" datetime="2018">2018</time><div><h3 data-en="Development of Distinctive Competencies in the Credit Union in favor of its Socioeconomic System">Desenvolvimento de competências distintivas na cooperativa de crédito em favor do seu sistema socioeconômico</h3><p class="org" data-en="ABDE-BID Award · Collected Papers · pp. 267–292 · PDF in Portuguese">Prêmio ABDE-BID · Coletânea de trabalhos · p. 267–292 · PDF</p></div><svg aria-hidden="true"><use href="#up"/></svg></a></li>
