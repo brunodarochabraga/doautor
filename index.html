@@ -123,6 +123,8 @@ dt{color:#6e6357;padding-right:20px}
  .sheet{padding:48px 18px 24px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+.author-link{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#8e7c69;text-underline-offset:4px}
+.author-link:hover{text-decoration-color:currentColor}
 </style>
 </head>
 <body id="inicio">
@@ -144,7 +146,7 @@ dt{color:#6e6357;padding-right:20px}
 <div class="copy">
 <div class="label" data-en="Featured book">Livro em destaque</div>
 <h1 lang="en"><span style="display:block;padding-bottom:.065em">Prolegomena</span>to a Theory of<br><em>Organization</em></h1>
-<p class="byline">Bruno da Rocha Braga</p>
+<p class="byline"><a class="author-link" data-site href="bruno-da-rocha-braga.html">Bruno da Rocha Braga</a></p>
 <p class="teaser" data-en="A proposal for the Mathematical Framework Envisioned by Oskar Morgenstern">Uma proposta para o modelo matemático idealizado por Oskar Morgenstern</p>
 <div class="actions">
 <button class="btn" data-open="livro" aria-haspopup="dialog"><span data-en="About the book">Conheça o livro</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -178,8 +180,8 @@ dt{color:#6e6357;padding-right:20px}
 <div class="label" data-en="About the book">Sobre o livro</div>
 <h2 id="title" lang="en">Prolegomena to a Theory of Organization</h2>
 <p class="subtitle" lang="en">A Proposal for the Mathematical Framework Envisioned by Oskar Morgenstern</p>
-<p>Bruno da Rocha Braga</p>
-<p data-en="In 1951, economist Oskar Morgenstern proposed a mathematical theory of organization built around the concept of competence. Bruno da Rocha Braga returns to that proposal to explore how the internal workings of organizations shape the choices their members can make.">Em 1951, o economista Oskar Morgenstern propôs uma teoria matemática da organização centrada no conceito de competência. Bruno da Rocha Braga retoma essa proposta para investigar como o funcionamento interno das organizações condiciona as escolhas de seus integrantes.</p>
+<p><a class="author-link" data-site href="bruno-da-rocha-braga.html">Bruno da Rocha Braga</a></p>
+<p><span data-en="In 1951, economist Oskar Morgenstern proposed a mathematical theory of organization built around the concept of competence. ">Em 1951, o economista Oskar Morgenstern propôs uma teoria matemática da organização centrada no conceito de competência. </span><a class="author-link" data-site href="bruno-da-rocha-braga.html">Bruno da Rocha Braga</a><span data-en=" returns to that proposal to explore how the internal workings of organizations shape the choices their members can make."> retoma essa proposta para investigar como o funcionamento interno das organizações condiciona as escolhas de seus integrantes.</span></p>
 <p data-en="Drawing on a review of game theory, Braga develops a model for examining how the outcomes of successive decisions shape an organization over time.">A partir de uma revisão da literatura sobre teoria dos jogos, Braga desenvolve um modelo para examinar como os resultados de decisões sucessivas dão forma a uma organização ao longo do tempo.</p>
 <dl>
 <dt data-en="Format">Formato</dt><dd>eBook Kindle</dd>
@@ -190,7 +192,7 @@ dt{color:#6e6357;padding-right:20px}
 </dl>
 <a class="btn" href="https://www.amazon.com.br/Prolegomena-Theory-Organization-Mathematical-Morgenstern-ebook/dp/B0DNLBLVN2/" target="_blank" rel="noopener noreferrer"><span data-en="View on Amazon">Ver na Amazon</span><svg aria-hidden="true"><use href="#up"/></svg></a>
 <h3 data-en="About the author">Sobre o autor</h3>
-<p data-en="Bruno da Rocha Braga teaches at the Federal Institute of Brasília. His research explores how formal grammars can be used to study complex social processes in organizations.">Bruno da Rocha Braga é professor do Instituto Federal de Brasília. Investiga como usar gramáticas formais para estudar processos sociais complexos nas organizações.</p>
+<p><a class="author-link" data-site href="bruno-da-rocha-braga.html">Bruno da Rocha Braga</a><span data-en=" teaches at the Federal Institute of Brasília. His research explores how formal grammars can be used to study complex social processes in organizations."> é professor do Instituto Federal de Brasília. Investiga como usar gramáticas formais para estudar processos sociais complexos nas organizações.</span></p>
 </div>
 </dialog>
 <script>
@@ -218,6 +220,16 @@ document.querySelectorAll('dialog').forEach(modal=>{
   if(event.target===modal)modal.close();
  });
 });
+
+const destinations=Array.from(document.querySelectorAll('a[data-site]'),a=>[a,a.getAttribute('href')]);
+function updateLinks(english){
+ for(const [a,href] of destinations){
+  const [path,anchor]=href.split('#');
+  a.setAttribute('href',path+(english?'?lang=en':'')+(anchor?'#'+anchor:''));
+ }
+}
+languages.forEach(b=>b.addEventListener('click',()=>updateLinks(b.lang==='en')));
+if(new URLSearchParams(location.search).get('lang')==='en')document.querySelector('.language [lang="en"]').click();
 </script>
 <!-- Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
